@@ -1,16 +1,730 @@
-{
-  "role": "Undergraduate Engineering Student",
-  "focus": [
-    "Software Dev",
-    "Generative AI",
-    "3D CAD"
-  ],
-  "tools": [
-    "Python",
-    "Fusion 360",
-    "Firebase",
-    "Git"
-  ],
-  "location": "India",
-  "status": "Open to Internships"
-}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-elevated: #111827;
+      --bg-card: rgba(17, 24, 39, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #22d3ee;
+      --accent-soft: rgba(34, 211, 238, 0.12);
+      --accent-strong: #06b6d4;
+      --dot-color: rgba(148, 163, 184, 0.14);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      --success: #34d399;
+      --radius: 14px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --accent-strong: #0369a1;
+      --dot-color: rgba(15, 23, 42, 0.08);
+      --shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+      --success: #059669;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3 {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    code, pre, .mono {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 600;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      display: grid;
+      place-items: center;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .menu-btn { display: none; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #04131c;
+    }
+
+    [data-theme="light"] .btn-primary { color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-strong); transform: translateY(-1px); }
+
+    .btn-outline {
+      border-color: var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+    }
+
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Sections */
+    section { padding: 4.8rem 0; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-head h2 { font-size: clamp(1.65rem, 3vw, 2.2rem); }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 4rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 2.6rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 25%, transparent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.8vw, 3.35rem);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 span { color: var(--accent); }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+      max-width: 54ch;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    /* Terminal Card */
+    .terminal {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 60%, var(--bg-elevated));
+    }
+
+    .dots { display: flex; gap: 0.4rem; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: #fb7185; }
+    .dots i:nth-child(2) { background: #fbbf24; }
+    .dots i:nth-child(3) { background: #34d399; }
+
+    .terminal-title {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .copy-mini {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .terminal pre {
+      padding: 1.2rem;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .tok-key { color: var(--accent); }
+    .tok-str { color: var(--success); }
+    .tok-num { color: #fbbf24; }
+    .cursor {
+      display: inline-block;
+      width: 7px;
+      height: 14px;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-left: 3px;
+      animation: blink 1s steps(2, start) infinite;
+    }
+    @keyframes blink { to { opacity: 0; } }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+      transform: translateY(-2px);
+    }
+
+    /* Skills */
+    .skill-group h3 { font-size: 1.05rem; margin-bottom: 1rem; }
+    .skill-list { display: flex; flex-direction: column; gap: 0.7rem; }
+
+    .skill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      font-size: 0.92rem;
+    }
+
+    .skill-level {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .pips { display: inline-flex; gap: 3px; }
+    .pips span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+    .pips span.on { background: var(--accent); }
+
+    /* Filters & GitHub Sync */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .pill {
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .pill.active, .pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Project Cards */
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .project-tag {
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .project-card h3 { font-size: 1.12rem; margin-bottom: 0.5rem; }
+    .project-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex: 1; }
+
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tech-tags span {
+      font-size: 0.74rem;
+      font-family: "JetBrains Mono", monospace;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .gh-sync-box {
+      margin-top: 2rem;
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      background: var(--bg-card);
+    }
+
+    .gh-sync-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin-top: 0.75rem;
+    }
+
+    .input {
+      padding: 0.68rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .input:focus { border-color: var(--accent); }
+    .gh-status { font-size: 0.84rem; color: var(--text-muted); margin-top: 0.6rem; }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.3rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .tl-item { position: relative; }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -1.8rem;
+      top: 1.55rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--accent);
+    }
+
+    .tl-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+      font-size: 0.8rem;
+      font-family: "JetBrains Mono", monospace;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .tl-org { color: var(--text-muted); }
+    .tl-item h3 { font-size: 1.08rem; margin-bottom: 0.35rem; }
+    .tl-item p { font-size: 0.92rem; color: var(--text-muted); }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .email-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      margin: 1rem 0 1.2rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.86rem;
+      word-break: break-all;
+    }
+
+    .social-links { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+    .form { display: flex; flex-direction: column; gap: 0.9rem; }
+    .form textarea { min-height: 115px; resize: vertical; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal {
+      width: min(580px, 100%);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .modal p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .modal ul { padding-left: 1.2rem; color: var(--text-muted); margin-bottom: 1.2rem; font-size: 0.92rem; }
+    .modal li { margin-bottom: 0.35rem; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.2rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 880px) {
+      .hero, .contact-grid { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .menu-btn { display: grid; }
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--bg-elevated);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 4%;
+        display: none;
+        align-items: flex-start;
+      }
+      .nav-links.open { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand" id="nav-brand">&lt;dev<span>/</span>&gt;</a>
+      <nav class="nav-links" id="nav-links">
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Toggle dark/light mode">
+          <span id="theme-icon">☀</span>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span id="hero-status">Open to Internships &amp; Collabs</span>
+        </div>
+        <h1>Hi, I'm <span id="hero-name">Your Name</span>.</h1>
+        <p class="hero-sub" id="hero-bio"></p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+          <a href="#" class="btn btn-outline" id="hero-resume" target="_blank" rel="noopener">Resume ↗</a>
+        </div>
+        <div class="hero-meta" id="hero-meta"></div>
+      </div>
+
+      <div class="terminal" aria-label="Profile JSON preview">
+        <div class="terminal-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span class="terminal-title">profile.json</span>
+          <button class="copy-mini" id="copy-json">Copy</button>
+        </div>
+        <pre id="terminal-code"></pre>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">01 / Technical Stack</p>
+          <h2>Skills &amp; Tools</h2>
+        </div>
+      </div>
+      <div class="grid-2" id="skills-grid"></div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">02 / Selected Work</p>
+          <h2>Projects &amp; Builds</h2>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="filters" id="project-filters"></div>
+      </div>
+
+      <div class="grid-3" id="projects-grid"></div>
+
+      <div class="gh-sync-box">
+        <strong>Live GitHub Repositories</strong>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.2rem;">
+          Apna GitHub username daal kar latest public repositories preview karein.
+        </p>
+        <div class="gh-sync-bar">
+          <input type="text" class="input" id="gh-input" placeholder="e.g. your-username" style="min-width:220px;flex:1;max-width:300px;" />
+          <button class="btn btn-outline" id="gh-fetch-btn">Sync GitHub Repos</button>
+        </div>
+        <div class="gh-status" id="gh-status"></div>
+        <div class="grid-3" id="gh-repos-grid" style="margin-top:1rem;"></div>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section id="achievements">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">03 / Milestones</p>
+          <h2>Achievements &amp; Certifications</h2>
+        </div>
+      </div>
+      <div class="timeline" id="achievements-list"></div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">04 / Get In Touch</p>
+          <h2>Let's Connect</h2>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card">
+          <h3>Direct Contact</h3>
+          <p style="color:var(--text-muted);font-size:0.92rem;margin-top:0.4rem;">
+            Internships, hackathons, engineering projects, ya kisi bhi collaboration ke liye message bhejein.
+          </p>
+          <div class="email-box">
+            <span id="contact-email">you@example.com</span>
+            <button class="copy-mini" id="copy-email">Copy</button>
+          </div>
+          <div class="social-links" id="social-links"></div>
+        </div>
+
+        <form class="card form" id="contact-form">
+          <input type="text" class="input" id="msg-name" placeholder="Your Name" required />
+          <input type="email" class="input" id="msg-email" placeholder="Your Email" required />
+          <textarea class="input" id="msg-body" placeholder="Write your message..." required></textarea>
+          <button type="submit" class="btn btn-primary">Send via Email ↗</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p id="footer-text"></p
