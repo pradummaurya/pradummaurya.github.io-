@@ -84,3 +84,4 @@ jobs:
 
 ## Important
 This starter is a front-end portfolio. A real contact form, authentication, private dashboard or database needs a backend/service. The current contact action opens the visitor's email app.
+Updated portfolio deployment
